@@ -1,6 +1,5 @@
 use std::collections::hash_map::Entry;
 use std::collections::HashMap;
-use std::collections::HashSet;
 use std::fmt::Display;
 use std::str::FromStr;
 use std::time::Duration;
@@ -1209,6 +1208,7 @@ impl Display for Trigger {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let str = match self {
             Trigger::Keysym(keysym) => &keysym_get_name(*keysym),
+            Trigger::KeyCompositor => "Mod",
             Trigger::MouseLeft => "MouseLeft",
             Trigger::MouseRight => "MouseRight",
             Trigger::MouseMiddle => "MouseMiddle",
