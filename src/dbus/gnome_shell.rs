@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 
 use niri_config::{GlobalShortcuts, Key, ModKey, Modifiers};
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use smithay::input::keyboard::{Keysym, ModifiersState};
 use zbus::blocking::object_server::InterfaceRef;
 use zbus::fdo::{self, RequestNameFlags};

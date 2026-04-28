@@ -20,7 +20,7 @@ use smithay::backend::input::{
 };
 use smithay::backend::libinput::LibinputInputBackend;
 use smithay::input::dnd::DnDGrab;
-use smithay::input::keyboard::{keysyms, Keysym, Layout, ModifiersState};
+use smithay::input::keyboard::{keysyms, FilterResult, Keysym, Layout, ModifiersState};
 use smithay::input::pointer::{
     AxisFrame, ButtonEvent, CursorIcon, CursorImageStatus, Focus, GestureHoldBeginEvent,
     GestureHoldEndEvent, GesturePinchBeginEvent, GesturePinchEndEvent, GesturePinchUpdateEvent,
@@ -532,7 +532,7 @@ impl State {
                                     if shell.process_key(
                                         keysym, *mods, mod_key, pressed, time, iface, shortcuts,
                                     ) {
-                                        return FilterResult::Intercept(None);
+                                        return ShouldInterceptResult::InterceptOnly;
                                     }
                                 }
                             }
